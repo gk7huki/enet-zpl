@@ -5259,7 +5259,10 @@ extern "C" {
     }
 
     int enet_address_set_host_new(ENetAddress *address, const char *name) {
-        return enet_inaddr_lookup_host(name, false, address);
+        if (!enet_inaddr_lookup_host(name, false, address)) {
+            return 0;
+        }
+        return enet_address_set_host_ip_new(address, name);
     }
 
     int enet_address_get_host_ip_new(const ENetAddress *address, char *name, size_t nameLength) {
@@ -5326,13 +5329,12 @@ extern "C" {
         memset(&hints, 0, sizeof(hints));
         hints.ai_family = AF_UNSPEC;
 
-        if (nodns)
-        {
+        if (nodns) {
             hints.ai_flags = AI_NUMERICHOST; /* prevent actual DNS lookups! */
         }
 
         if (getaddrinfo(name, NULL, &hints, &resultList) != 0) {
-            freeaddrinfo(resultList);
+            if (resultList) freeaddrinfo(resultList);
             return -1;
         }
 
@@ -5361,7 +5363,10 @@ extern "C" {
     }
 
     int enet_address_set_host_new(ENetAddress *address, const char *name) {
-        return enet_in6addr_lookup_host(name, false, address);
+        if (!enet_in6addr_lookup_host(name, false, address)) {
+            return 0;
+        }
+        return enet_address_set_host_ip_new(address, name);
     }
 
     int enet_address_get_host_ip_new(const ENetAddress *address, char *name, size_t nameLength) {
