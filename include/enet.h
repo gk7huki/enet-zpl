@@ -876,9 +876,10 @@ extern "C" {
          */
         ENET_EVENT_TYPE_CONNECT    = 1,
 
-        /** a peer has disconnected.  This event is generated on a successful
+        /** a peer has disconnected. This event is generated on a successful
          * completion of a disconnect initiated by enet_peer_disconnect, if
-         * a peer has timed out.  The peer field contains the peer
+         * a peer has timed out, or if a connection request intialized by
+         * enet_host_connect has timed out. The peer field contains the peer
          * which disconnected. The data field contains user supplied data
          * describing the disconnection, or 0, if none is available.
          */
@@ -892,11 +893,13 @@ extern "C" {
          */
         ENET_EVENT_TYPE_RECEIVE    = 3,
 
+    #ifdef ENET_FEATURE_DISCONNECT_TIMEOUT_EVENT
         /** a peer is disconnected because the host didn't receive the acknowledgment
          * packet within certain maximum time out. The reason could be because of bad
-         * network connection or  host crashed.
+         * network connection or host crashed.
          */
         ENET_EVENT_TYPE_DISCONNECT_TIMEOUT = 4,
+    #endif
     } ENetEventType;
 
     /**
@@ -1745,7 +1748,11 @@ extern "C" {
             enet_peer_reset (peer);
         }
         else if (event != NULL) {
+        #ifdef ENET_FEATURE_DISCONNECT_TIMEOUT_EVENT
             event->type = ENET_EVENT_TYPE_DISCONNECT_TIMEOUT;
+        #else
+            event->type = ENET_EVENT_TYPE_DISCONNECT;
+        #endif
             event->peer = peer;
             event->data = 0;
 
