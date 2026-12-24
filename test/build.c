@@ -1,5 +1,6 @@
 #define _WINSOCK_DEPRECATED_NO_WARNINGS
 
+#define ENET_FEATURE_DISCONNECT_TIMEOUT_EVENT 1
 #define ENET_IMPLEMENTATION
 #include "enet.h"
 #include <stdio.h>
