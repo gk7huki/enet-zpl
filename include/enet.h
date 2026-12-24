@@ -44,10 +44,10 @@
 #define ENET_VERSION_MAJOR 2
 #define ENET_VERSION_MINOR 7
 #define ENET_VERSION_PATCH 3
-#define ENET_VERSION_CREATE(major, minor, patch) (((major)<<16) | ((minor)<<8) | (patch))
-#define ENET_VERSION_GET_MAJOR(version) (((version)>>16)&0xFF)
-#define ENET_VERSION_GET_MINOR(version) (((version)>>8)&0xFF)
-#define ENET_VERSION_GET_PATCH(version) ((version)&0xFF)
+#define ENET_VERSION_CREATE(major, minor, patch) (((major) << 16) | ((minor) << 8) | (patch))
+#define ENET_VERSION_GET_MAJOR(version) (((version) >> 16) & 0xFF)
+#define ENET_VERSION_GET_MINOR(version) (((version) >> 8) & 0xFF)
+#define ENET_VERSION_GET_PATCH(version) ((version) & 0xFF)
 #define ENET_VERSION ENET_VERSION_CREATE(ENET_VERSION_MAJOR, ENET_VERSION_MINOR, ENET_VERSION_PATCH)
 
 #define ENET_TIME_OVERFLOW 86400000
@@ -261,7 +261,7 @@ extern "C" {
 // !
 // =======================================================================//
 
-    typedef uint8_t   enet_uint8;   /**< unsigned 8-bit type  */
+    typedef uint8_t  enet_uint8;    /**< unsigned 8-bit type  */
     typedef uint16_t enet_uint16;   /**< unsigned 16-bit type */
     typedef uint32_t enet_uint32;   /**< unsigned 32-bit type */
     typedef uint64_t enet_uint64;   /**< unsigned 64-bit type */
@@ -270,20 +270,20 @@ extern "C" {
     typedef struct _ENetPacket ENetPacket;
 
     typedef struct _ENetCallbacks {
-        void *(ENET_CALLBACK *malloc) (size_t size);
-        void (ENET_CALLBACK *free) (void *memory);
-        void (ENET_CALLBACK *no_memory) (void);
+        void * (ENET_CALLBACK *malloc)    (size_t size);
+        void   (ENET_CALLBACK *free)      (void *memory);
+        void   (ENET_CALLBACK *no_memory) (void);
 
-        ENetPacket *(ENET_CALLBACK *packet_create)        (const void *data, size_t dataLength, enet_uint32 flags);
-        void        (ENET_CALLBACK *packet_destroy)       (ENetPacket *packet);
+        ENetPacket * (ENET_CALLBACK *packet_create)  (const void *data, size_t dataLength, enet_uint32 flags);
+        void         (ENET_CALLBACK *packet_destroy) (ENetPacket *packet);
     } ENetCallbacks;
 
     extern void *enet_malloc(size_t);
     extern void enet_free(void *);
-    extern ENetPacket* enet_packet_create(const void*,size_t,enet_uint32);
-    extern ENetPacket* enet_packet_resize(ENetPacket*, size_t);
-    extern ENetPacket* enet_packet_copy(ENetPacket*);
-    extern void enet_packet_destroy(ENetPacket*);
+    extern ENetPacket *enet_packet_create(const void *, size_t, enet_uint32);
+    extern ENetPacket *enet_packet_resize(ENetPacket *, size_t);
+    extern ENetPacket *enet_packet_copy(ENetPacket *);
+    extern void enet_packet_destroy(ENetPacket *);
 
 // =======================================================================//
 // !
@@ -543,7 +543,7 @@ extern "C" {
 #ifndef ENET_IPV4_ONLY
         ENET_SOCKOPT_IPV6_V6ONLY = 10,
 #endif
-        ENET_SOCKOPT_TTL       = 11,
+        ENET_SOCKOPT_TTL       = 11
     } ENetSocketOption;
 
     typedef enum _ENetSocketShutdown {
@@ -654,7 +654,7 @@ extern "C" {
         enet_uint32  fragmentCount;
         enet_uint32  fragmentsRemaining;
         enet_uint32 *fragments;
-        ENetPacket * packet;
+        ENetPacket  *packet;
     } ENetIncomingCommand;
 
     typedef enum _ENetPeerState {
@@ -711,9 +711,8 @@ extern "C" {
         ENetList    incomingUnreliableCommands;
     } ENetChannel;
 
-    typedef enum _ENetPeerFlag
-    {
-        ENET_PEER_FLAG_NEEDS_DISPATCH = (1 << 0),
+    typedef enum _ENetPeerFlag {
+        ENET_PEER_FLAG_NEEDS_DISPATCH   = (1 << 0),
         ENET_PEER_FLAG_CONTINUE_SENDING = (1 << 1)
     } ENetPeerFlag;
 
@@ -795,20 +794,20 @@ extern "C" {
         void *context;
 
         /** Compresses from inBuffers[0:inBufferCount-1], containing inLimit bytes, to outData, outputting at most outLimit bytes. Should return 0 on failure. */
-        size_t(ENET_CALLBACK * compress) (void *context, const ENetBuffer * inBuffers, size_t inBufferCount, size_t inLimit, enet_uint8 * outData, size_t outLimit);
+        size_t (ENET_CALLBACK * compress) (void *context, const ENetBuffer * inBuffers, size_t inBufferCount, size_t inLimit, enet_uint8 * outData, size_t outLimit);
 
         /** Decompresses from inData, containing inLimit bytes, to outData, outputting at most outLimit bytes. Should return 0 on failure. */
-        size_t(ENET_CALLBACK * decompress) (void *context, const enet_uint8 * inData, size_t inLimit, enet_uint8 * outData, size_t outLimit);
+        size_t (ENET_CALLBACK * decompress) (void *context, const enet_uint8 * inData, size_t inLimit, enet_uint8 * outData, size_t outLimit);
 
         /** Destroys the context when compression is disabled or the host is destroyed. May be NULL. */
-        void (ENET_CALLBACK * destroy)(void *context);
+        void (ENET_CALLBACK * destroy) (void *context);
     } ENetCompressor;
 
     /** Callback that computes the checksum of the data held in buffers[0:bufferCount-1] */
-    typedef enet_uint32 (ENET_CALLBACK * ENetChecksumCallback)(const ENetBuffer *buffers, size_t bufferCount);
+    typedef enet_uint32 (ENET_CALLBACK * ENetChecksumCallback) (const ENetBuffer *buffers, size_t bufferCount);
 
     /** Callback for intercepting received raw UDP packets. Should return 1 to intercept, 0 to ignore, or -1 to propagate an error. */
-    typedef int (ENET_CALLBACK * ENetInterceptCallback)(struct _ENetHost *host, void *event);
+    typedef int (ENET_CALLBACK * ENetInterceptCallback) (struct _ENetHost *host, void *event);
 
     /** An ENet host for communicating with peers.
      *
@@ -974,7 +973,7 @@ extern "C" {
         @retval < 0 on failure
         @returns the address of the given hostName in address on success
     */
-    ENET_API int enet_address_set_host_ip(ENetAddress * address, const char * hostName);
+    ENET_API int enet_address_set_host_ip(ENetAddress *address, const char *hostName);
 
     /** Attempts to resolve the host named by the parameter hostName and sets
         the host field in the address parameter if successful.
@@ -984,7 +983,7 @@ extern "C" {
         @retval < 0 on failure
         @returns the address of the given hostName in address on success
     */
-    ENET_API int enet_address_set_host(ENetAddress * address, const char * hostName);
+    ENET_API int enet_address_set_host(ENetAddress *address, const char *hostName);
 
     /** Gives the printable form of the IP address specified in the address parameter.
         @param address    address printed
@@ -994,7 +993,7 @@ extern "C" {
         @retval 0 on success
         @retval < 0 on failure
     */
-    ENET_API int enet_address_get_host_ip(const ENetAddress * address, char * hostName, size_t nameLength);
+    ENET_API int enet_address_get_host_ip(const ENetAddress *address, char *hostName, size_t nameLength);
 
     /** Attempts to do a reverse lookup of the host field in the address parameter.
         @param address    address used for reverse lookup
@@ -1004,18 +1003,18 @@ extern "C" {
         @retval 0 on success
         @retval < 0 on failure
     */
-    ENET_API int enet_address_get_host(const ENetAddress * address, char * hostName, size_t nameLength);
+    ENET_API int enet_address_get_host(const ENetAddress *address, char *hostName, size_t nameLength);
 
     ENET_API enet_uint32 enet_host_get_peers_count(ENetHost *);
     ENET_API enet_uint32 enet_host_get_packets_sent(ENetHost *);
     ENET_API enet_uint32 enet_host_get_packets_received(ENetHost *);
     ENET_API enet_uint32 enet_host_get_bytes_sent(ENetHost *);
     ENET_API enet_uint32 enet_host_get_bytes_received(ENetHost *);
-    ENET_API enet_uint32 enet_host_get_received_data(ENetHost *, enet_uint8** data);
+    ENET_API enet_uint32 enet_host_get_received_data(ENetHost *, enet_uint8 **);
     ENET_API enet_uint32 enet_host_get_mtu(ENetHost *);
 
     ENET_API enet_uint32 enet_peer_get_id(ENetPeer *);
-    ENET_API enet_uint32 enet_peer_get_ip(ENetPeer *, char * ip, size_t ipLength);
+    ENET_API enet_uint32 enet_peer_get_ip(ENetPeer *, char *, size_t);
     ENET_API enet_uint16 enet_peer_get_port(ENetPeer *);
     ENET_API enet_uint32 enet_peer_get_rtt(ENetPeer *);
     ENET_API enet_uint64 enet_peer_get_packets_sent(ENetPeer *);
@@ -1041,7 +1040,7 @@ extern "C" {
     ENET_API int        enet_host_check_events(ENetHost *, ENetEvent *);
     ENET_API int        enet_host_service(ENetHost *, ENetEvent *, enet_uint32);
     ENET_API int        enet_host_send_raw(ENetHost *, const ENetAddress *, enet_uint8 *, size_t);
-    ENET_API int        enet_host_send_raw_ex(ENetHost *host, const ENetAddress* address, enet_uint8* data, size_t skipBytes, size_t bytesToSend);
+    ENET_API int        enet_host_send_raw_ex(ENetHost *, const ENetAddress *, enet_uint8 *, size_t, size_t);
     ENET_API void       enet_host_set_intercept(ENetHost *, const ENetInterceptCallback);
     ENET_API void       enet_host_flush(ENetHost *);
     ENET_API void       enet_host_broadcast(ENetHost *, enet_uint8, ENetPacket *);
@@ -1053,7 +1052,7 @@ extern "C" {
     extern  enet_uint32 enet_host_random(ENetHost *);
 
     ENET_API int                 enet_peer_send(ENetPeer *, enet_uint8, ENetPacket *);
-    ENET_API ENetPacket *        enet_peer_receive(ENetPeer *, enet_uint8 * channelID);
+    ENET_API ENetPacket *        enet_peer_receive(ENetPeer *, enet_uint8 *);
     ENET_API void                enet_peer_ping(ENetPeer *);
     ENET_API void                enet_peer_ping_interval(ENetPeer *, enet_uint32);
     ENET_API void                enet_peer_timeout(ENetPeer *, enet_uint32, enet_uint32, enet_uint32);
@@ -1074,7 +1073,7 @@ extern "C" {
     extern void                  enet_peer_on_connect(ENetPeer *);
     extern void                  enet_peer_on_disconnect(ENetPeer *);
 
-    extern size_t enet_protocol_command_size (enet_uint8);
+    extern size_t enet_protocol_command_size(enet_uint8);
 
 #ifdef __cplusplus
 }
@@ -3026,11 +3025,11 @@ extern "C" {
                 if (channel != NULL) {
                     if (windowWrap) {
                         continue;
-                    } else if (outgoingCommand->sendAttempts < 1 && 
+                    } else if (outgoingCommand->sendAttempts < 1 &&
                             !(outgoingCommand->reliableSequenceNumber % ENET_PEER_RELIABLE_WINDOW_SIZE) &&
                             (channel->reliableWindows [(reliableWindow + ENET_PEER_RELIABLE_WINDOWS - 1) % ENET_PEER_RELIABLE_WINDOWS] >= ENET_PEER_RELIABLE_WINDOW_SIZE ||
-                            channel->usedReliableWindows & ((((1u << (ENET_PEER_FREE_RELIABLE_WINDOWS + 2)) - 1) << reliableWindow) | 
-                            (((1u << (ENET_PEER_FREE_RELIABLE_WINDOWS + 2)) - 1) >> (ENET_PEER_RELIABLE_WINDOWS - reliableWindow))))) 
+                            channel->usedReliableWindows & ((((1u << (ENET_PEER_FREE_RELIABLE_WINDOWS + 2)) - 1) << reliableWindow) |
+                            (((1u << (ENET_PEER_FREE_RELIABLE_WINDOWS + 2)) - 1) >> (ENET_PEER_RELIABLE_WINDOWS - reliableWindow)))))
                     {
                         windowWrap = 1;
                         currentSendReliableCommand = enet_list_end (& peer->outgoingSendReliableCommands);
@@ -3167,7 +3166,7 @@ extern "C" {
 
     static int enet_protocol_send_outgoing_commands(ENetHost *host, ENetEvent *event, int checkForTimeouts) {
         enet_uint8 headerData[
-            sizeof(ENetProtocolHeader) 
+            sizeof(ENetProtocolHeader)
 #ifdef ENET_USE_MORE_PEERS
             + sizeof(enet_uint8) // additional peer id byte
 #endif
@@ -4576,8 +4575,10 @@ extern "C" {
             return NULL;
         }
 
-        host = (ENetHost *) enet_malloc(sizeof(ENetHost));
-        if (host == NULL) { return NULL; }
+        host = (ENetHost *)enet_malloc(sizeof(ENetHost));
+        if (host == NULL) {
+            return NULL;
+        }
         memset(host, 0, sizeof(ENetHost));
 
         host->peers = (ENetPeer *) enet_malloc(peerCount * sizeof(ENetPeer));
