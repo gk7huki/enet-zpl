@@ -119,6 +119,7 @@ Here is a simple server and client demo, it will wait 1 second for events, and t
 Server:
 
 ```c
+#define ENET_FEATURE_DISCONNECT_TIMEOUT_EVENT 1
 #define ENET_IMPLEMENTATION
 #include <enet.h>
 #include <stdio.h>
@@ -195,6 +196,7 @@ Client:
 
 ```c
 #include <stdio.h>
+#define ENET_FEATURE_DISCONNECT_TIMEOUT_EVENT 1
 #define ENET_IMPLEMENTATION
 #include "enet.h"
 
